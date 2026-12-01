@@ -1,0 +1,10 @@
+﻿SO101 Differential Arm
+Copyright 2026 Aaron Jerry and contributors
+
+This product includes work derived from SO-ARM100 / SO-101:
+  Copyright TheRobotStudio and Hugging Face
+  https://github.com/TheRobotStudio/SO-ARM100
+  Licensed under the Apache License, Version 2.0.
+
+Modifications: four joints were redesigned with differential mechanisms,
+and the URDF, meshes and kinematics code were adapted accordingly.

@@ -1,0 +1,25 @@
+﻿# Logs
+*.log
+
+# Vendor / third-party CAD (check license before publishing)
+vendor/
+third_party_cad/
+
+# SolidWorks temp and backup files
+~$*
+*.SLDPRT.bak
+*.swp
+
+# ROS / build artifacts
+build/
+install/
+log/
+devel/
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="SO101_W_DIFFERENTIAL">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="4.59579279628031E-05 0.0146876740194135 0.0323640818163263"
+        rpy="0 0 0" />
+      <mass
+        value="0.214922752091558" />
+      <inertia
+        ixx="0.000166908974289733"
+        ixy="2.44575718326205E-08"
+        ixz="-3.24023786454816E-09"
+        iyy="0.000190644916753177"
+        iyz="2.17507422081713E-05"
+        izz="0.000241299607106876" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.964705882352941 0.964705882352941 0.952941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="link_1">
+    <inertial>
+      <origin
+        xyz="-1.27923683523878E-06 0.0380589747842417 0.0835651923150864"
+        rpy="0 0 0" />
+      <mass
+        value="0.14039842599421" />
+      <inertia
+        ixx="0.000146097113018838"
+        ixy="-6.5570663815636E-07"
+        ixz="-1.23400402366538E-06"
+        iyy="0.000164692848888175"
+        iyz="-5.01082433456072E-05"
+        izz="7.65823674375145E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/link_1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/link_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_1"
+    type="revolute">
+    <origin
+      xyz="9.9458E-05 0.063915 0.0456"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="link_1" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link_2">
+    <inertial>
+      <origin
+        xyz="-0.00252630831926781 -0.0454662934565122 -0.0583960224063377"
+        rpy="0 0 0" />
+      <mass
+        value="0.123210779921595" />
+      <inertia
+        ixx="9.2546623784251E-05"
+        ixy="-6.20212612067804E-07"
+        ixz="-7.12833389355765E-07"
+        iyy="8.96588731166472E-05"
+        iyz="-4.03272254074732E-05"
+        izz="7.27682922520182E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/link_2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.964705882352941 0.964705882352941 0.952941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/link_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_2"
+    type="revolute">
+    <origin
+      xyz="-0.00151 0.089033 0.12944"
+      rpy="0 0 3.1416" />
+    <parent
+      link="link_1" />
+    <child
+      link="link_2" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link_3">
+    <inertial>
+      <origin
+        xyz="0.000124706735430413 -0.0269355682550673 0.0197337319067046"
+        rpy="0 0 0" />
+      <mass
+        value="0.0106950372185296" />
+      <inertia
+        ixx="6.26325217316671E-07"
+        ixy="-5.53462644457733E-09"
+        ixz="4.02671255021351E-09"
+        iyy="8.31510726576234E-07"
+        iyz="3.64239669417488E-08"
+        izz="9.10581391365707E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/link_3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0.949019607843137 0.909803921568627 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/link_3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_3"
+    type="revolute">
+    <origin
+      xyz="-0.00222 -0.084142 -0.11124"
+      rpy="1.5708 0 0" />
+    <parent
+      link="link_2" />
+    <child
+      link="link_3" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link_4">
+    <inertial>
+      <origin
+        xyz="0.0018807 -0.013963 -0.0090405"
+        rpy="0 0 0" />
+      <mass
+        value="0.0031367" />
+      <inertia
+        ixx="4.4913E-07"
+        ixy="1.4979E-08"
+        ixz="1.709E-08"
+        iyy="1.9839E-07"
+        iyz="-1.0183E-07"
+        izz="3.3712E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/link_4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/link_4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_4"
+    type="revolute">
+    <origin
+      xyz="0.012278 -0.040578 0.044393"
+      rpy="-0.66029 0 0" />
+    <parent
+      link="link_3" />
+    <child
+      link="link_4" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link_5">
+    <inertial>
+      <origin
+        xyz="-0.00097219 -0.013954 -0.0091099"
+        rpy="0 0 0" />
+      <mass
+        value="0.0032334" />
+      <inertia
+        ixx="4.5477E-07"
+        ixy="4.1055E-10"
+        ixz="-1.0575E-08"
+        iyy="2.035E-07"
+        iyz="-1.02E-07"
+        izz="3.3884E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/link_5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://SO101_W_DIFFERENTIAL/meshes/link_5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_5"
+    type="revolute">
+    <origin
+      xyz="-0.022609 -0.00070262 0"
+      rpy="0 0 0" />
+    <parent
+      link="link_4" />
+    <child
+      link="link_5" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+    <mimic
+      joint="joint_4"
+      multiplier="1"
+      offset="0" />
+  </joint>
+</robot>
