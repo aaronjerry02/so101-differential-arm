@@ -11,6 +11,39 @@ A 6-DoF robotic arm based on the open-source [SO-101](https://github.com/TheRobo
 - **Motion planning:** a MoveIt 2 configuration for the arm and gripper, using OMPL planners and a simulated controller setup so everything runs without hardware.
 - **Demo:** a pick-and-place style demo that moves the arm between poses and opens and closes the gripper.
 
+## CAD model
+
+| Side view | Front view |
+|:---:|:---:|
+| ![Side view of the arm assembly](docs/cad/assembly_side.png) | ![Front view of the arm assembly](docs/cad/assembly_front.png) |
+
+### Differential joints
+
+| Base differential | Wrist differential and gripper |
+|:---:|:---:|
+| ![Close-up of the two servos and bevel gears at the base](docs/cad/base_differential.png) | ![Close-up of the wrist bevel gears and geared gripper](docs/cad/wrist_gripper.png) |
+
+## Differential gear system
+
+<p align="center">
+  <img src="docs/cad/differential_gears.png" alt="Three bevel gears meshed around a cross shaft" width="500">
+</p>
+
+Each differential is made of three meshed bevel gears on a cross-shaped shaft. The two opposite gears are the inputs and the middle gear is the output, which gives two degrees of freedom in one compact joint:
+
+| Input gears turn | Output motion |
+|------------------|---------------|
+| In the same direction, at equal speed | The output tilts about the input axis (pitch) |
+| In opposite directions, at equal speed | The output spins about its own axis (roll) |
+
+Unequal input speeds combine the two motions.
+
+## End effector
+
+The two gripper jaws are geared together, so they open and close symmetrically.
+
+![End effector opening and closing](docs/cad/gripper_open_close.gif)
+
 ## Demo
 
 ![Pose-to-pose demo in RViz](docs/demo.gif)
