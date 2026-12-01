@@ -1,0 +1,17 @@
+pose_to_pose_demo:
+  ros__parameters:
+    planner_id: RRTConnectkConfigDefault   # OMPL planner (try RRTstarkConfigDefault, PRMkConfigDefault, ...)
+    planning_time: 5.0                     # seconds per planning request
+    velocity_scaling: 0.5                  # 0..1 of the joint velocity limits
+    acceleration_scaling: 0.5              # 0..1 of the joint acceleration limits
+    loop: false                            # repeat the sequence forever
+
+    # Pose A / pose B come from these joint configs via forward kinematics
+    # [joint_1, joint_1_roll, joint_2, joint_3, joint_3_roll]
+    joints_a: [0.4, 0.6, -0.8, 1.2, 0.3]
+    joints_b: [0.4, -0.7, -0.8, 1.2, -0.3]
+
+    # Or give explicit tcp poses [x, y, z, roll, pitch, yaw] in the "world" frame
+    # (uncomment to override joints_a / joints_b):
+    # pose_a: [0.05, 0.20, 0.15, 0.0, 0.0, 0.0]
+    # pose_b: [-0.05, 0.20, 0.15, 0.0, 0.0, 0.0]

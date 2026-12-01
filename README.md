@@ -1,19 +1,64 @@
 ﻿# SO101 Differential Arm
 
-A 6-DoF robotic arm based on the open-source [SO-101](https://github.com/TheRobotStudio/SO-ARM100) design, modified so that **4 of the 6 joints use differential (bevel-gear) mechanisms**. This keeps full 6 DoF while reducing the number of joint assemblies.
+A 6-DoF robotic arm based on the open-source [SO-101](https://github.com/TheRobotStudio/SO-ARM100), modified so that **4 of the 6 joints use differential (bevel-gear) mechanisms**. This keeps the full range of motion while cutting down the number of joint assemblies.
 
 ![SO101 differential arm](docs/arm.png)
+
+## What's in this project
+
+- **Mechanical design:** the differential joints, holders, shafts and a new end effector, designed in SolidWorks and shared as STEP files.
+- **Robot model:** a URDF with meshes exported from the CAD assembly, so the arm can be viewed and simulated in ROS 2.
+- **Motion planning:** a MoveIt 2 configuration for the arm and gripper, using OMPL planners and a simulated controller setup so everything runs without hardware.
+- **Demo:** a pick-and-place style demo that moves the arm between poses and opens and closes the gripper.
+
+## Demo
+
+![Pose-to-pose demo in RViz](docs/demo.gif)
+
+The arm in MoveIt 2, ready to plan:
+
+![Arm in MoveIt](docs/moveit.png)
 
 ## Repository layout
 
 | Path | Contents |
 |------|----------|
-| `cad/assembly/` | Full arm assembly as a STEP file (opens in any CAD software) |
+| `cad/assembly/` | Full arm assembly (STEP) |
 | `cad/custom_parts/` | Parts designed for the differential joints and end effector (STEP) |
 | `cad/upstream_SO101/` | Unmodified parts from the original SO-101 (Base, Upper arm, Under arm) |
-| `description/` | URDF, meshes, launch and config files exported from SolidWorks |
-| `ros2/` | _Coming soon: ROS 2 forward and inverse kinematics_ |
+| `ros2/src/my_robot_description/` | URDF, meshes and RViz setup |
+| `ros2/src/my_robot_moveit_config/` | MoveIt 2 configuration and launch files |
+| `ros2/src/my_robot_motion_planning/` | Pose-to-pose demo node |
 | `docs/` | Images and documentation |
+
+## Getting started
+
+Tested with ROS 2 Jazzy and MoveIt 2.
+
+```bash
+# Put the packages in a workspace and build
+mkdir -p ~/so101_ws/src
+cp -r ros2/src/* ~/so101_ws/src/
+cd ~/so101_ws
+rosdep install --from-paths src --ignore-src -y
+colcon build
+source install/setup.bash
+```
+
+View the robot model:
+
+```bash
+ros2 launch my_robot_description display.launch.py
+```
+
+Run MoveIt with simulated hardware, then the demo in a second terminal:
+
+```bash
+ros2 launch my_robot_moveit_config demo.launch.py
+ros2 launch my_robot_motion_planning pose_to_pose_demo.launch.py
+```
+
+The demo poses and planner settings can be changed in `ros2/src/my_robot_motion_planning/config/demo_params.yaml`. See that package's README for more.
 
 ## Credits and attribution
 
@@ -21,13 +66,13 @@ This project is a derivative work of **SO-ARM100 / SO-101** by **TheRobotStudio*
 https://github.com/TheRobotStudio/SO-ARM100
 
 - **From the original SO-101:** Base, Upper arm and Under arm (in `cad/upstream_SO101/`).
-- **Designed for this project:** the differential joint mechanisms, holders, shafts and the end effector.
+- **Designed for this project:** the differential joint mechanisms, holders, shafts, end effector and the ROS 2 / MoveIt setup.
 
 This project is not affiliated with or endorsed by TheRobotStudio or Hugging Face.
 
 ## Author
 
-Aaron Jerry, with contributors listed on the [Contributors page](../../graphs/contributors).
+Aaron Jerry
 
 ## License
 
@@ -36,4 +81,3 @@ Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTI
 ## Third-party parts
 
 Servo motors, bevel gears, fasteners and other commercial components are not distributed here. Buy them from their manufacturers and see their own terms.
-

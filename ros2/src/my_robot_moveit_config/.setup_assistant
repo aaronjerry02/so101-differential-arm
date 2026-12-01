@@ -1,0 +1,19 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: my_robot_description
+    relative_path: urdf/SO101_W_DIFFERENTIAL_new.urdf
+  srdf:
+    relative_path: config/SO101_W_DIFFERENTIAL_new.srdf
+  package_settings:
+    author_name: aaron
+    author_email: aaronjerry02@gmail.com
+    generated_timestamp: 1793571600
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro

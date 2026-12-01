@@ -3,19 +3,26 @@
      Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
      For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
 <robot
-  name="SO101_W_DIFFERENTIAL">
+  name="SO101_W_DIFFERENTIAL_new">
+  <!-- Inertia-free root link: KDL cannot handle a root link with inertia -->
+  <link name="world" />
+  <joint name="world_to_base" type="fixed">
+    <parent link="world" />
+    <child link="base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
   <link
     name="base_link">
     <inertial>
       <origin
-        xyz="4.59579279628031E-05 0.0146876740194135 0.0323640818163263"
+        xyz="4.59579279628031E-05 0.014687674019414 0.0323640818163264"
         rpy="0 0 0" />
       <mass
         value="0.214922752091558" />
       <inertia
         ixx="0.000166908974289733"
-        ixy="2.44575718326205E-08"
-        ixz="-3.24023786454816E-09"
+        ixy="2.44575718326221E-08"
+        ixz="-3.24023786454201E-09"
         iyy="0.000190644916753177"
         iyz="2.17507422081713E-05"
         izz="0.000241299607106876" />
@@ -26,7 +33,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/base_link.STL" />
+          filename="package://my_robot_description/meshes/base_link.STL" />
       </geometry>
       <material
         name="">
@@ -40,7 +47,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/base_link.STL" />
+          filename="package://my_robot_description/meshes/base_link.STL" />
       </geometry>
     </collision>
   </link>
@@ -48,14 +55,14 @@
     name="link_1">
     <inertial>
       <origin
-        xyz="-1.27923683523878E-06 0.0380589747842417 0.0835651923150864"
+        xyz="-1.27923683546083E-06 0.0380589747842419 0.0835651923150864"
         rpy="0 0 0" />
       <mass
         value="0.14039842599421" />
       <inertia
         ixx="0.000146097113018838"
-        ixy="-6.5570663815636E-07"
-        ixz="-1.23400402366538E-06"
+        ixy="-6.55706638156362E-07"
+        ixz="-1.23400402366537E-06"
         iyy="0.000164692848888175"
         iyz="-5.01082433456072E-05"
         izz="7.65823674375145E-05" />
@@ -66,7 +73,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/link_1.STL" />
+          filename="package://my_robot_description/meshes/link_1.STL" />
       </geometry>
       <material
         name="">
@@ -80,7 +87,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/link_1.STL" />
+          filename="package://my_robot_description/meshes/link_1.STL" />
       </geometry>
     </collision>
   </link>
@@ -93,29 +100,51 @@
     <parent
       link="base_link" />
     <child
-      link="link_1" />
+      link="link_1_pivot" />
     <axis
       xyz="1 0 0" />
     <limit
-      lower="0"
-      upper="0"
-      effort="0"
-      velocity="0" />
+      lower="-1"
+      upper="1"
+      effort="10"
+      velocity="3" />
+  </joint>
+  <!-- Extra frame at the joint_1 location. joint_1_roll rolls link_1 about its own
+       centreline (the line from this pivot to joint_2), and that axis follows joint_1. -->
+  <link
+    name="link_1_pivot" />
+  <joint
+    name="joint_1_roll"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="link_1_pivot" />
+    <child
+      link="link_1" />
+    <axis
+      xyz="-0.009611 0.566688 0.823876" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="10"
+      velocity="3" />
   </joint>
   <link
     name="link_2">
     <inertial>
       <origin
-        xyz="-0.00252630831926781 -0.0454662934565122 -0.0583960224063377"
+        xyz="-0.00252630831926803 -0.0454662934565122 -0.0583960224063377"
         rpy="0 0 0" />
       <mass
         value="0.123210779921595" />
       <inertia
         ixx="9.2546623784251E-05"
-        ixy="-6.20212612067804E-07"
-        ixz="-7.12833389355765E-07"
-        iyy="8.96588731166472E-05"
-        iyz="-4.03272254074732E-05"
+        ixy="-6.20212612067807E-07"
+        ixz="-7.12833389355769E-07"
+        iyy="8.96588731166473E-05"
+        iyz="-4.03272254074733E-05"
         izz="7.27682922520182E-05" />
     </inertial>
     <visual>
@@ -124,7 +153,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/link_2.STL" />
+          filename="package://my_robot_description/meshes/link_2.STL" />
       </geometry>
       <material
         name="">
@@ -138,7 +167,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/link_2.STL" />
+          filename="package://my_robot_description/meshes/link_2.STL" />
       </geometry>
     </collision>
   </link>
@@ -155,16 +184,16 @@
     <axis
       xyz="1 0 0" />
     <limit
-      lower="0"
-      upper="0"
-      effort="0"
-      velocity="0" />
+      lower="-2"
+      upper="1"
+      effort="10"
+      velocity="3" />
   </joint>
   <link
     name="link_3">
     <inertial>
       <origin
-        xyz="0.000124706735430413 -0.0269355682550673 0.0197337319067046"
+        xyz="0.000124706735430302 -0.0269355682550674 0.0197337319067039"
         rpy="0 0 0" />
       <mass
         value="0.0106950372185296" />
@@ -182,7 +211,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/link_3.STL" />
+          filename="package://my_robot_description/meshes/link_3.STL" />
       </geometry>
       <material
         name="">
@@ -196,7 +225,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/link_3.STL" />
+          filename="package://my_robot_description/meshes/link_3.STL" />
       </geometry>
     </collision>
   </link>
@@ -209,30 +238,53 @@
     <parent
       link="link_2" />
     <child
-      link="link_3" />
+      link="link_3_pivot" />
     <axis
       xyz="1 0 0" />
     <limit
-      lower="0"
-      upper="0"
-      effort="0"
-      velocity="0" />
+      lower="-2"
+      upper="2"
+      effort="10"
+      velocity="3" />
+  </joint>
+  <!-- Extra frame at the joint_3 location (same orientation as link_3). joint_3_roll rolls
+       link_3 about its own centreline (the line from this pivot to the middle of the gripper
+       jaw pivots), and that axis follows joint_3. -->
+  <link
+    name="link_3_pivot" />
+  <joint
+    name="joint_3_roll"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="link_3_pivot" />
+    <child
+      link="link_3" />
+    <axis
+      xyz="0.016091 -0.675317 0.737352" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="10"
+      velocity="3" />
   </joint>
   <link
     name="link_4">
     <inertial>
       <origin
-        xyz="0.0018807 -0.013963 -0.0090405"
+        xyz="0.00188067526401781 -0.01396252640858 -0.0090404654776659"
         rpy="0 0 0" />
       <mass
-        value="0.0031367" />
+        value="0.00313665605117313" />
       <inertia
-        ixx="4.4913E-07"
-        ixy="1.4979E-08"
-        ixz="1.709E-08"
-        iyy="1.9839E-07"
-        iyz="-1.0183E-07"
-        izz="3.3712E-07" />
+        ixx="4.49127967468084E-07"
+        ixy="1.49794817974118E-08"
+        ixz="1.70901763319994E-08"
+        iyy="1.98388816965828E-07"
+        iyz="-1.01825823914868E-07"
+        izz="3.3711759339607E-07" />
     </inertial>
     <visual>
       <origin
@@ -240,12 +292,12 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/link_4.STL" />
+          filename="package://my_robot_description/meshes/link_4.STL" />
       </geometry>
       <material
         name="">
         <color
-          rgba="0.79216 0.81961 0.93333 1" />
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
       </material>
     </visual>
     <collision>
@@ -254,7 +306,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/link_4.STL" />
+          filename="package://my_robot_description/meshes/link_4.STL" />
       </geometry>
     </collision>
   </link>
@@ -271,26 +323,26 @@
     <axis
       xyz="0 0 1" />
     <limit
-      lower="0"
-      upper="0"
-      effort="0"
-      velocity="0" />
+      lower="-0.222"
+      upper="1.12"
+      effort="10"
+      velocity="3" />
   </joint>
   <link
     name="link_5">
     <inertial>
       <origin
-        xyz="-0.00097219 -0.013954 -0.0091099"
+        xyz="-0.00097218756752504 -0.0139541278055126 -0.00910992651154263"
         rpy="0 0 0" />
       <mass
-        value="0.0032334" />
+        value="0.00323335451920073" />
       <inertia
-        ixx="4.5477E-07"
-        ixy="4.1055E-10"
-        ixz="-1.0575E-08"
-        iyy="2.035E-07"
-        iyz="-1.02E-07"
-        izz="3.3884E-07" />
+        ixx="4.54769860212127E-07"
+        ixy="4.10548627091969E-10"
+        ixz="-1.05754789462527E-08"
+        iyy="2.03498635471203E-07"
+        iyz="-1.01999450949188E-07"
+        izz="3.38835414190259E-07" />
     </inertial>
     <visual>
       <origin
@@ -298,12 +350,12 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/link_5.STL" />
+          filename="package://my_robot_description/meshes/link_5.STL" />
       </geometry>
       <material
         name="">
         <color
-          rgba="0.79216 0.81961 0.93333 1" />
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
       </material>
     </visual>
     <collision>
@@ -312,7 +364,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://SO101_W_DIFFERENTIAL/meshes/link_5.STL" />
+          filename="package://my_robot_description/meshes/link_5.STL" />
       </geometry>
     </collision>
   </link>
@@ -320,22 +372,38 @@
     name="joint_5"
     type="revolute">
     <origin
-      xyz="-0.022609 -0.00070262 0"
-      rpy="0 0 0" />
+      xyz="-0.010331 -0.041133 0.044824"
+      rpy="-0.66029 0 0" />
     <parent
-      link="link_4" />
+      link="link_3" />
     <child
       link="link_5" />
     <axis
       xyz="0 0 1" />
     <limit
-      lower="0"
-      upper="0"
-      effort="0"
-      velocity="0" />
+      lower="-1.12"
+      upper="0.222"
+      effort="10"
+      velocity="3" />
     <mimic
       joint="joint_4"
-      multiplier="1"
+      multiplier="-1"
       offset="0" />
+  </joint>
+  <!-- Tool centre point: centre of the two fingertips (at the tip ends, jaws closed), on the
+       gripper's symmetry plane. Fixed to link_3 so it stays centred while the jaws open.
+       x = jaw opening direction, z = approach (along the fingers, pointing out of the tips). -->
+  <link
+    name="tcp" />
+  <joint
+    name="tcp_joint"
+    type="fixed">
+    <origin
+      xyz="0.0019 -0.07344 0.05456"
+      rpy="0.910506 0 0" />
+    <parent
+      link="link_3" />
+    <child
+      link="tcp" />
   </joint>
 </robot>
